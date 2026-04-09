@@ -29,7 +29,7 @@ export default function About() {
 
             <AnimateIn delay={0.1}>
               <p className="text-body font-light text-white/75 leading-relaxed">
-                I am a 22-year-old International Business Management student
+                I am a 21-year-old International Business Management student
                 currently studying at the International School of Management in
                 Stuttgart, with an academic exchange semester at Dublin Business
                 School.
