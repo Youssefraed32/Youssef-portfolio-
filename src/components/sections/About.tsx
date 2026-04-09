@@ -49,21 +49,18 @@ export default function About() {
 
           {/* Image — portrait, face at top */}
           <AnimateIn delay={0.2} direction="right">
-            <div
-              className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
-              style={{ aspectRatio: '3/4' }}
-            >
+            <div className="w-full overflow-hidden">
               <motion.div
                 variants={imageVariants}
                 initial="rest"
                 whileHover="hover"
-                className="w-full h-full"
+                className="w-full"
               >
                 <FadeImage
                   src={personalPhoto}
                   alt="Youssef Raed"
                   loading="lazy"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto block"
                 />
               </motion.div>
             </div>

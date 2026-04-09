@@ -22,8 +22,7 @@ const experiences = [
       'Focused on accessibility and real user needs',
       'Designed for long-term scalability',
     ],
-    // Website screenshot — object-contain so UI is fully visible
-    image: { src: youSafeScreenshots, alt: 'YouSafe website screenshots', ratio: '16/9', fit: 'object-contain' },
+    image: { src: youSafeScreenshots, alt: 'YouSafe website screenshots' },
   },
   {
     year: 'Ongoing',
@@ -35,8 +34,7 @@ const experiences = [
       'Learned content creation and audience engagement',
       'Gained insights into digital media strategy',
     ],
-    // Event photo — cover + center, cropping sides is fine
-    image: { src: mediaEvents, alt: 'Media & events', ratio: '16/9', fit: 'object-cover object-center' },
+    image: { src: mediaEvents, alt: 'Media & events' },
   },
   {
     year: 'Ongoing',
@@ -58,8 +56,7 @@ const experiences = [
       'Debated global issues at international level',
       'Strengthened public speaking and diplomacy skills',
     ],
-    // Conference photo — cover + top so people/stage show
-    image: { src: thimunConference, alt: 'THIMUN conference', ratio: '16/9', fit: 'object-cover object-top' },
+    image: { src: thimunConference, alt: 'THIMUN conference' },
   },
 ]
 
@@ -109,21 +106,18 @@ export default function Experience() {
                   {/* Image */}
                   {exp.image && (
                     <div className="mt-8 max-w-lg">
-                      <div
-                        className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
-                        style={{ aspectRatio: exp.image.ratio }}
-                      >
+                      <div className="w-full overflow-hidden">
                         <motion.div
                           variants={imageVariants}
                           initial="rest"
                           whileHover="hover"
-                          className="w-full h-full"
+                          className="w-full"
                         >
                           <FadeImage
                             src={exp.image.src}
                             alt={exp.image.alt}
                             loading="lazy"
-                            className={`w-full h-full ${exp.image.fit}`}
+                            className="w-full h-auto block"
                           />
                         </motion.div>
                       </div>

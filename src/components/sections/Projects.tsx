@@ -81,25 +81,22 @@ export default function Projects() {
             </AnimateIn>
           </div>
 
-          {/* Right: stacked screenshots — contain so full UI shows */}
+          {/* Right: stacked screenshots — natural dimensions, no cropping */}
           <div className="flex flex-col gap-4">
             {projectImages.map(({ src, alt, delay }) => (
               <AnimateIn key={alt} delay={delay} direction="right">
-                <div
-                  className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
-                  style={{ aspectRatio: '16/10' }}
-                >
+                <div className="w-full overflow-hidden">
                   <motion.div
                     variants={imageVariants}
                     initial="rest"
                     whileHover="hover"
-                    className="w-full h-full"
+                    className="w-full"
                   >
                     <FadeImage
                       src={src}
                       alt={alt}
                       loading="lazy"
-                      className="w-full h-full object-contain"
+                      className="w-full h-auto block"
                     />
                   </motion.div>
                 </div>
