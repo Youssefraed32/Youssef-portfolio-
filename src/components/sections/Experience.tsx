@@ -138,16 +138,16 @@ export default function Experience() {
 
                   {/* Two images side by side */}
                   {exp.images && (
-                    <div className="grid grid-cols-2 gap-3 mt-6 items-start">
+                    <div className="grid grid-cols-2 gap-3 mt-6 items-stretch">
                       {exp.images.map(({ src, alt }, j) => (
                         <motion.div
                           key={j}
                           variants={imageVariants}
                           initial="rest"
                           whileHover="hover"
-                          className="overflow-hidden"
+                          className="overflow-hidden h-full"
                         >
-                          <img src={src} alt={alt} loading="lazy" className="w-full h-auto block" />
+                          <img src={src} alt={alt} loading="lazy" className="w-full h-full object-cover object-center" />
                         </motion.div>
                       ))}
                     </div>
