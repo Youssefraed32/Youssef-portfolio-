@@ -1,4 +1,3 @@
-import { RoughNotation, RoughNotationGroup } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
@@ -14,7 +13,6 @@ const experiences = [
       'Designed for long-term scalability',
     ],
     image: { label: 'YouSafe website screenshots', ratio: '16/9' },
-    current: true,
   },
   {
     year: 'Ongoing',
@@ -27,7 +25,6 @@ const experiences = [
       'Gained insights into digital media strategy',
     ],
     image: { label: 'Media & events', ratio: '16/9' },
-    current: false,
   },
   {
     year: 'Ongoing',
@@ -39,7 +36,6 @@ const experiences = [
       'Built international professional relationships',
     ],
     image: null,
-    current: false,
   },
   {
     year: '2023–24',
@@ -51,7 +47,6 @@ const experiences = [
       'Strengthened public speaking and diplomacy skills',
     ],
     image: { label: 'THIMUN conference', ratio: '16/9' },
-    current: false,
   },
 ]
 
@@ -83,24 +78,7 @@ export default function Experience() {
                   </span>
 
                   {/* Role + Org */}
-                  {exp.current ? (
-                    <RoughNotationGroup show={true}>
-                      <h3 className="text-h3 font-light text-white">
-                        <RoughNotation
-                          type="bracket"
-                          color="#c9a96e"
-                          strokeWidth={1.5}
-                          animationDuration={1200}
-                          padding={4}
-                          brackets={['left', 'right']}
-                        >
-                          {exp.role}
-                        </RoughNotation>
-                      </h3>
-                    </RoughNotationGroup>
-                  ) : (
-                    <h3 className="text-h3 font-light text-white">{exp.role}</h3>
-                  )}
+                  <h3 className="text-h3 font-light text-white">{exp.role}</h3>
                   <p className="text-label text-gray-500 mt-1 uppercase tracking-[0.1em]">
                     {exp.org}
                   </p>

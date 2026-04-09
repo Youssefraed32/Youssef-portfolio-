@@ -1,6 +1,5 @@
 'use client'
 import { motion } from 'framer-motion'
-import { RoughNotation, RoughNotationGroup } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 
 export default function Contact() {
@@ -11,20 +10,9 @@ export default function Contact() {
         {/* CTA */}
         <div className="flex flex-col items-start gap-10 md:gap-12">
           <AnimateIn>
-            <RoughNotationGroup show={true}>
-              <h2 className="text-h2 font-light text-white uppercase tracking-tighter leading-none">
-                <RoughNotation
-                  type="underline"
-                  color="#c9a96e"
-                  strokeWidth={1.5}
-                  animationDuration={1200}
-                  padding={2}
-                  multiline
-                >
-                  Let's work<br />together
-                </RoughNotation>
-              </h2>
-            </RoughNotationGroup>
+            <h2 className="text-h2 font-light text-white uppercase tracking-tighter leading-none">
+              Let's work<br />together
+            </h2>
           </AnimateIn>
 
           <AnimateIn delay={0.1}>
@@ -38,26 +26,17 @@ export default function Contact() {
           </AnimateIn>
 
           <AnimateIn delay={0.2}>
-            <RoughNotation
-              type="circle"
-              color="#c9a96e"
-              strokeWidth={1.5}
-              animationDuration={1200}
-              padding={[8, 0]}
-              show={true}
+            <motion.a
+              href="mailto:youssefraed32@gmail.com"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.2 }}
+              className="inline-block px-8 py-4 border border-white/30 text-label
+                         uppercase tracking-[0.18em] text-white
+                         hover:bg-white hover:text-black transition-colors duration-300"
             >
-              <motion.a
-                href="mailto:youssefraed32@gmail.com"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2 }}
-                className="inline-block px-8 py-4 border border-white/30 text-label
-                           uppercase tracking-[0.18em] text-white
-                           hover:bg-white hover:text-black transition-colors duration-300"
-              >
-                Get in touch →
-              </motion.a>
-            </RoughNotation>
+              Get in touch →
+            </motion.a>
           </AnimateIn>
         </div>
 
