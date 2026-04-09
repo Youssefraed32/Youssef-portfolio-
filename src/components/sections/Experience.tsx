@@ -5,7 +5,6 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import FadeImage from '@/components/ui/FadeImage'
 import youSafeScreenshots from '@/assets/images/yousafe-websitescreenshots.jpg'
 import mediaEvents from '@/assets/images/media-events.jpg'
-import mediaEvents2 from '@/assets/images/media-events-2.jpg'
 import thimunConference from '@/assets/images/thimun-conference.jpg'
 
 const imageVariants = {
@@ -36,11 +35,8 @@ const experiences = [
       'Learned content creation and audience engagement',
       'Gained insights into digital media strategy',
     ],
-    image:  null,
-    images: [
-      { src: mediaEvents,  alt: 'Media and events' },
-      { src: mediaEvents2, alt: 'Media and events' },
-    ],
+    image:  { src: mediaEvents, alt: 'Media & events' },
+    images: null,
   },
   {
     year: 'Ongoing',
