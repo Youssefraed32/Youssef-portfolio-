@@ -6,7 +6,7 @@ const education = [
     school: "International School of Management",
     abbr: "ISM",
     location: "Stuttgart, Germany",
-    degree: "Bachelor in International Management",
+    degree: "Bachelor in International Business Management",
     period: "Current",
     courses: [],
   },

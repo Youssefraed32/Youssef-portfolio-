@@ -82,7 +82,7 @@ export default function Hero() {
           transition={{ delay: 0.6, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-h3 font-light text-gray-300 leading-snug"
         >
-          International Management Student
+          International Business Management Student
           <br />
           Digital Marketing &amp; Leadership
         </motion.p>
