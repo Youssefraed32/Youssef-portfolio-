@@ -1,6 +1,9 @@
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
+import FadeImage from '@/components/ui/FadeImage'
+import youSafeScreenshots from '@/assets/images/yousafe-websitescreenshots.jpg'
+import mediaEvents from '@/assets/images/media-events.jpg'
+import thimunConference from '@/assets/images/thimun-conference.jpg'
 
 const experiences = [
   {
@@ -12,7 +15,7 @@ const experiences = [
       'Focused on accessibility and real user needs',
       'Designed for long-term scalability',
     ],
-    image: { label: 'YouSafe website screenshots', ratio: '16/9' },
+    image: { src: youSafeScreenshots, alt: 'YouSafe website screenshots', ratio: '16/9' },
   },
   {
     year: 'Ongoing',
@@ -24,7 +27,7 @@ const experiences = [
       'Learned content creation and audience engagement',
       'Gained insights into digital media strategy',
     ],
-    image: { label: 'Media & events', ratio: '16/9' },
+    image: { src: mediaEvents, alt: 'Media & events', ratio: '16/9' },
   },
   {
     year: 'Ongoing',
@@ -46,7 +49,7 @@ const experiences = [
       'Debated global issues at international level',
       'Strengthened public speaking and diplomacy skills',
     ],
-    image: { label: 'THIMUN conference', ratio: '16/9' },
+    image: { src: thimunConference, alt: 'THIMUN conference', ratio: '16/9' },
   },
 ]
 
@@ -96,7 +99,17 @@ export default function Experience() {
                   {/* Image */}
                   {exp.image && (
                     <div className="mt-8 max-w-lg">
-                      <ImagePlaceholder label={exp.image.label} ratio={exp.image.ratio} />
+                      <div
+                        className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
+                        style={{ aspectRatio: exp.image.ratio }}
+                      >
+                        <FadeImage
+                          src={exp.image.src}
+                          alt={exp.image.alt}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                     </div>
                   )}
                 </article>

@@ -1,6 +1,7 @@
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
+import FadeImage from '@/components/ui/FadeImage'
+import certificate from '@/assets/images/certificate.jpg'
 
 export default function Certifications() {
   return (
@@ -36,7 +37,17 @@ export default function Certifications() {
           </AnimateIn>
 
           <AnimateIn delay={0.2} direction="right">
-            <ImagePlaceholder label="Certificate" ratio="4/3" />
+            <div
+              className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
+              style={{ aspectRatio: '4/3' }}
+            >
+              <FadeImage
+                src={certificate}
+                alt="Media Speaking & Journalism Course certificate"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </AnimateIn>
         </div>
 

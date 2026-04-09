@@ -1,6 +1,7 @@
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
+import FadeImage from '@/components/ui/FadeImage'
+import personalPhoto from '@/assets/images/personal-photo.jpg'
 
 export default function About() {
   return (
@@ -41,7 +42,17 @@ export default function About() {
 
           {/* Image */}
           <AnimateIn delay={0.2} direction="right">
-            <ImagePlaceholder label="Personal photo" ratio="3/4" />
+            <div
+              className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
+              style={{ aspectRatio: '3/4' }}
+            >
+              <FadeImage
+                src={personalPhoto}
+                alt="Youssef Raed"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </AnimateIn>
 
         </div>

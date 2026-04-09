@@ -2,7 +2,16 @@
 import { motion } from 'framer-motion'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
+import FadeImage from '@/components/ui/FadeImage'
+import youSafeHomepage from '@/assets/images/yousafe-homepage.jpg'
+import youSafeMapView from '@/assets/images/yousafe-mapview.jpg'
+import youSafeLocationDetail from '@/assets/images/yousafe-locationdetail.jpg'
+
+const projectImages = [
+  { src: youSafeHomepage,      alt: 'YouSafe — Homepage',        delay: 0    },
+  { src: youSafeMapView,       alt: 'YouSafe — Map view',        delay: 0.1  },
+  { src: youSafeLocationDetail, alt: 'YouSafe — Location detail', delay: 0.2  },
+]
 
 export default function Projects() {
   return (
@@ -66,19 +75,25 @@ export default function Projects() {
             </AnimateIn>
           </div>
 
-          {/* Right: stacked image placeholders */}
+          {/* Right: stacked images */}
           <div className="flex flex-col gap-4">
-            {[
-              { ratio: '16/10', label: 'YouSafe — Homepage',        delay: 0    },
-              { ratio: '16/10', label: 'YouSafe — Map view',        delay: 0.1  },
-              { ratio: '16/10', label: 'YouSafe — Location detail', delay: 0.2  },
-            ].map(({ ratio, label, delay }) => (
-              <AnimateIn key={label} delay={delay} direction="right">
+            {projectImages.map(({ src, alt, delay }) => (
+              <AnimateIn key={alt} delay={delay} direction="right">
                 <motion.div
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <ImagePlaceholder ratio={ratio} label={label} />
+                  <div
+                    className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
+                    style={{ aspectRatio: '16/10' }}
+                  >
+                    <FadeImage
+                      src={src}
+                      alt={alt}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </motion.div>
               </AnimateIn>
             ))}
