@@ -1,50 +1,106 @@
 'use client'
 import { motion } from 'framer-motion'
 
-const container = {
+const words = ["Youssef", "Raed"]
+
+const nameContainerVariants = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
+  visible: {
+    transition: { staggerChildren: 0.12, delayChildren: 0.3 }
+  }
 }
-const item = {
-  hidden:  { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
+
+const wordVariants = {
+  hidden: { opacity: 0, y: 60, rotateX: -40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    rotateX: 0,
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
+  }
+}
+
+const tagline = "From ideas to impact — building projects that create real-world value."
+const chars = tagline.split("")
+
+const taglineContainerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.03, delayChildren: 0.8 }
+  }
+}
+
+const charVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
+  }
 }
 
 export default function Hero() {
   return (
     <section className="relative h-[100dvh] flex flex-col justify-center items-start
                         max-w-[1100px] mx-auto px-6 md:px-12">
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="visible"
-        className="flex flex-col gap-5"
-      >
-        {/* Name */}
+      <div className="flex flex-col gap-5">
+
+        {/* Name — word by word, rising from floor */}
         <motion.h1
-          variants={item}
+          variants={nameContainerVariants}
+          initial="hidden"
+          animate="visible"
           className="text-hero font-light uppercase tracking-tighter text-white leading-none"
+          style={{ perspective: '1000px' }}
         >
-          Youssef<br />Raed
+          {words.map((word, i) => (
+            <span key={i} style={{ overflow: 'hidden', display: 'block' }}>
+              <motion.span variants={wordVariants} style={{ display: 'inline-block' }}>
+                {word}
+              </motion.span>
+            </span>
+          ))}
         </motion.h1>
 
-        {/* Rule */}
-        <motion.div variants={item} className="w-12 h-px bg-white/30" />
+        {/* Line — draws left to right */}
+        <motion.div
+          initial={{ width: 0 }}
+          animate={{ width: '3rem' }}
+          transition={{ delay: 1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="h-px bg-white/30"
+        />
 
         {/* Subtitle */}
-        <motion.p variants={item} className="text-h3 font-light text-gray-300 leading-snug">
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="text-h3 font-light text-gray-300 leading-snug"
+        >
           Business Management Student<br />
           Digital Marketing &amp; Leadership
         </motion.p>
 
-        {/* Tagline */}
+        {/* Tagline — character by character */}
         <motion.p
-          variants={item}
+          variants={taglineContainerVariants}
+          initial="hidden"
+          animate="visible"
           className="text-body font-light text-gray-500 max-w-[440px] leading-relaxed"
+          aria-label={tagline}
         >
-          From ideas to impact — building projects that create real-world value.
+          {chars.map((char, i) => (
+            <motion.span
+              key={i}
+              variants={charVariants}
+              style={{ display: 'inline-block', whiteSpace: 'pre' }}
+            >
+              {char}
+            </motion.span>
+          ))}
         </motion.p>
-      </motion.div>
+
+      </div>
 
       {/* Year — bottom right */}
       <motion.span
