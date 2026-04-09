@@ -1,3 +1,4 @@
+import { RoughNotation, RoughNotationGroup } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
@@ -23,11 +24,22 @@ export default function About() {
             </AnimateIn>
 
             <AnimateIn delay={0.2}>
-              <p className="text-body font-light text-white/75 leading-relaxed mt-6">
-                Having lived across Belgium, Qatar, Ireland, and Germany, I have developed
-                a strong international mindset and the ability to adapt to different
-                environments, cultures, and challenges.
-              </p>
+              <RoughNotationGroup show={true}>
+                <p className="text-body font-light text-white/75 leading-relaxed mt-6">
+                  Having lived across{' '}
+                  <RoughNotation
+                    type="underline"
+                    color="#c9a96e"
+                    strokeWidth={1.5}
+                    animationDuration={1200}
+                    padding={2}
+                  >
+                    Belgium, Qatar, Ireland, and Germany
+                  </RoughNotation>
+                  , I have developed a strong international mindset and the ability to adapt
+                  to different environments, cultures, and challenges.
+                </p>
+              </RoughNotationGroup>
             </AnimateIn>
 
             <AnimateIn delay={0.3}>

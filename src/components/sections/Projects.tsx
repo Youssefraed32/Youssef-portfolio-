@@ -1,19 +1,11 @@
-import { useRef, useState, useEffect } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { RoughNotation } from 'react-rough-notation'
+'use client'
+import { motion } from 'framer-motion'
+import { RoughNotation, RoughNotationGroup } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
 
 export default function Projects() {
-  const titleRef = useRef(null)
-  const titleInView = useInView(titleRef, { once: true, margin: '-80px' })
-  const [show, setShow] = useState(false)
-
-  useEffect(() => {
-    if (titleInView) setShow(true)
-  }, [titleInView])
-
   return (
     <section id="projects" className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
       <div className="max-w-[1100px] mx-auto px-6 md:px-12">
@@ -37,26 +29,27 @@ export default function Projects() {
           {/* Left: info */}
           <div className="flex flex-col gap-8">
             <AnimateIn>
-              <h3 ref={titleRef} className="text-h3 font-light text-white">
-                <RoughNotation
-                  type="underline"
-                  show={show}
-                  color="#c9a96e"
-                  strokeWidth={1.5}
-                  padding={6}
-                  animationDuration={1500}
-                >
-                  YouSafe
-                </RoughNotation>
-              </h3>
-              <div className="mt-4 flex flex-col gap-2">
-                <p className="text-label text-gray-500 uppercase tracking-widest">
-                  Type — Digital Project / Website
-                </p>
-                <p className="text-label text-gray-500 uppercase tracking-widest">
-                  Goal — Improve accessibility for people with disabilities
-                </p>
-              </div>
+              <RoughNotationGroup show={true}>
+                <h3 className="text-h3 font-light text-white">
+                  <RoughNotation
+                    type="box"
+                    color="#c9a96e"
+                    strokeWidth={1.5}
+                    animationDuration={1200}
+                    padding={4}
+                  >
+                    YouSafe
+                  </RoughNotation>
+                </h3>
+                <div className="mt-4 flex flex-col gap-2">
+                  <p className="text-label text-gray-500 uppercase tracking-widest">
+                    Type — Digital Project / Website
+                  </p>
+                  <p className="text-label text-gray-500 uppercase tracking-widest">
+                    Goal — Improve accessibility for people with disabilities
+                  </p>
+                </div>
+              </RoughNotationGroup>
             </AnimateIn>
 
             <AnimateIn delay={0.1}>
@@ -72,17 +65,26 @@ export default function Projects() {
             </AnimateIn>
 
             <AnimateIn delay={0.2}>
-              <a
-                href="https://you-safe.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-body font-light text-white
-                           border-b border-white/30 pb-px hover:border-white
-                           transition-colors duration-300 w-fit"
+              <RoughNotation
+                type="circle"
+                color="#c9a96e"
+                strokeWidth={1.5}
+                animationDuration={1200}
+                padding={[8, 0]}
+                show={true}
               >
-                you-safe.vercel.app
-                <span className="text-gray-500">→</span>
-              </a>
+                <a
+                  href="https://you-safe.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-body font-light text-white
+                             border-b border-white/30 pb-px hover:border-white
+                             transition-colors duration-300 w-fit"
+                >
+                  you-safe.vercel.app
+                  <span className="text-gray-500">→</span>
+                </a>
+              </RoughNotation>
             </AnimateIn>
           </div>
 

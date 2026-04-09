@@ -1,6 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
-import { useInView } from 'framer-motion'
-import { RoughNotation } from 'react-rough-notation'
+import { RoughNotation, RoughNotationGroup } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
@@ -57,32 +55,6 @@ const experiences = [
   },
 ]
 
-function CurrentRoleTitle({ role }: { role: string }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-  const [show, setShow] = useState(false)
-
-  useEffect(() => {
-    if (inView) setShow(true)
-  }, [inView])
-
-  return (
-    <h3 ref={ref} className="text-h3 font-light text-white">
-      <RoughNotation
-        type="bracket"
-        show={show}
-        color="#c9a96e"
-        strokeWidth={1.2}
-        padding={6}
-        animationDuration={1500}
-        brackets={['left', 'right']}
-      >
-        {role}
-      </RoughNotation>
-    </h3>
-  )
-}
-
 export default function Experience() {
   return (
     <section id="work" className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
@@ -111,10 +83,24 @@ export default function Experience() {
                   </span>
 
                   {/* Role + Org */}
-                  {exp.current
-                    ? <CurrentRoleTitle role={exp.role} />
-                    : <h3 className="text-h3 font-light text-white">{exp.role}</h3>
-                  }
+                  {exp.current ? (
+                    <RoughNotationGroup show={true}>
+                      <h3 className="text-h3 font-light text-white">
+                        <RoughNotation
+                          type="bracket"
+                          color="#c9a96e"
+                          strokeWidth={1.5}
+                          animationDuration={1200}
+                          padding={4}
+                          brackets={['left', 'right']}
+                        >
+                          {exp.role}
+                        </RoughNotation>
+                      </h3>
+                    </RoughNotationGroup>
+                  ) : (
+                    <h3 className="text-h3 font-light text-white">{exp.role}</h3>
+                  )}
                   <p className="text-label text-gray-500 mt-1 uppercase tracking-[0.1em]">
                     {exp.org}
                   </p>

@@ -1,17 +1,9 @@
-import { useRef, useState, useEffect } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { RoughNotation } from 'react-rough-notation'
+'use client'
+import { motion } from 'framer-motion'
+import { RoughNotation, RoughNotationGroup } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 
 export default function Contact() {
-  const headingRef = useRef(null)
-  const headingInView = useInView(headingRef, { once: true, margin: '-80px' })
-  const [show, setShow] = useState(false)
-
-  useEffect(() => {
-    if (headingInView) setShow(true)
-  }, [headingInView])
-
   return (
     <section id="contact" className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
       <div className="max-w-[1100px] mx-auto px-6 md:px-12">
@@ -19,22 +11,20 @@ export default function Contact() {
         {/* CTA */}
         <div className="flex flex-col items-start gap-10 md:gap-12">
           <AnimateIn>
-            <h2
-              ref={headingRef}
-              className="text-h2 font-light text-white uppercase tracking-tighter leading-none"
-            >
-              <RoughNotation
-                type="underline"
-                show={show}
-                color="#c9a96e"
-                strokeWidth={1.5}
-                padding={6}
-                animationDuration={2000}
-                multiline
-              >
-                Let's work<br />together
-              </RoughNotation>
-            </h2>
+            <RoughNotationGroup show={true}>
+              <h2 className="text-h2 font-light text-white uppercase tracking-tighter leading-none">
+                <RoughNotation
+                  type="underline"
+                  color="#c9a96e"
+                  strokeWidth={1.5}
+                  animationDuration={1200}
+                  padding={2}
+                  multiline
+                >
+                  Let's work<br />together
+                </RoughNotation>
+              </h2>
+            </RoughNotationGroup>
           </AnimateIn>
 
           <AnimateIn delay={0.1}>
@@ -48,17 +38,26 @@ export default function Contact() {
           </AnimateIn>
 
           <AnimateIn delay={0.2}>
-            <motion.a
-              href="mailto:youssefraed32@gmail.com"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-              className="inline-block px-8 py-4 border border-white/30 text-label
-                         uppercase tracking-[0.18em] text-white
-                         hover:bg-white hover:text-black transition-colors duration-300"
+            <RoughNotation
+              type="circle"
+              color="#c9a96e"
+              strokeWidth={1.5}
+              animationDuration={1200}
+              padding={[8, 0]}
+              show={true}
             >
-              Get in touch →
-            </motion.a>
+              <motion.a
+                href="mailto:youssefraed32@gmail.com"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                className="inline-block px-8 py-4 border border-white/30 text-label
+                           uppercase tracking-[0.18em] text-white
+                           hover:bg-white hover:text-black transition-colors duration-300"
+              >
+                Get in touch →
+              </motion.a>
+            </RoughNotation>
           </AnimateIn>
         </div>
 
