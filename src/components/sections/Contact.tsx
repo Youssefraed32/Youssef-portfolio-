@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { RoughNotation } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
@@ -6,6 +6,11 @@ import AnimateIn from '@/components/ui/AnimateIn'
 export default function Contact() {
   const headingRef = useRef(null)
   const headingInView = useInView(headingRef, { once: true, margin: '-80px' })
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    if (headingInView) setShow(true)
+  }, [headingInView])
 
   return (
     <section id="contact" className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
@@ -20,11 +25,11 @@ export default function Contact() {
             >
               <RoughNotation
                 type="underline"
-                show={headingInView}
-                color="white"
-                strokeWidth={2}
-                padding={3}
-                animationDuration={800}
+                show={show}
+                color="#c9a96e"
+                strokeWidth={1.5}
+                padding={6}
+                animationDuration={2000}
                 multiline
               >
                 Let's work<br />together

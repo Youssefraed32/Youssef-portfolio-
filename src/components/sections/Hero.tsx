@@ -15,7 +15,7 @@ export default function Hero() {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
-    const t = setTimeout(() => setShow(true), 1000)
+    const t = setTimeout(() => setShow(true), 1200)
     return () => clearTimeout(t)
   }, [])
 
@@ -36,10 +36,11 @@ export default function Hero() {
           <RoughNotation
             type="underline"
             show={show}
-            color="white"
+            color="#c9a96e"
             strokeWidth={2}
-            padding={3}
-            animationDuration={800}
+            padding={6}
+            animationDuration={2000}
+            multiline
           >
             Youssef<br />Raed
           </RoughNotation>

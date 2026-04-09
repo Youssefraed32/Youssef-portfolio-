@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useInView } from 'framer-motion'
 import { RoughNotation } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
@@ -6,6 +6,11 @@ import AnimateIn from '@/components/ui/AnimateIn'
 export default function Statement() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    if (inView) setShow(true)
+  }, [inView])
 
   return (
     <section className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
@@ -19,10 +24,11 @@ export default function Statement() {
             to create{' '}
             <RoughNotation
               type="highlight"
-              show={inView}
-              color="rgba(255,255,255,0.08)"
-              padding={3}
-              animationDuration={800}
+              show={show}
+              color="rgba(201, 169, 110, 0.15)"
+              strokeWidth={1.5}
+              padding={6}
+              animationDuration={2000}
             >
               real-world impact
             </RoughNotation>

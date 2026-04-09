@@ -1,3 +1,6 @@
+import { useRef, useState, useEffect } from 'react'
+import { useInView } from 'framer-motion'
+import { RoughNotation } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
@@ -13,6 +16,7 @@ const experiences = [
       'Designed for long-term scalability',
     ],
     image: { label: 'YouSafe website screenshots', ratio: '16/9' },
+    current: true,
   },
   {
     year: 'Ongoing',
@@ -25,6 +29,7 @@ const experiences = [
       'Gained insights into digital media strategy',
     ],
     image: { label: 'Media & events', ratio: '16/9' },
+    current: false,
   },
   {
     year: 'Ongoing',
@@ -36,6 +41,7 @@ const experiences = [
       'Built international professional relationships',
     ],
     image: null,
+    current: false,
   },
   {
     year: '2023–24',
@@ -47,8 +53,35 @@ const experiences = [
       'Strengthened public speaking and diplomacy skills',
     ],
     image: { label: 'THIMUN conference', ratio: '16/9' },
+    current: false,
   },
 ]
+
+function CurrentRoleTitle({ role }: { role: string }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    if (inView) setShow(true)
+  }, [inView])
+
+  return (
+    <h3 ref={ref} className="text-h3 font-light text-white">
+      <RoughNotation
+        type="bracket"
+        show={show}
+        color="#c9a96e"
+        strokeWidth={1.2}
+        padding={6}
+        animationDuration={1500}
+        brackets={['left', 'right']}
+      >
+        {role}
+      </RoughNotation>
+    </h3>
+  )
+}
 
 export default function Experience() {
   return (
@@ -78,7 +111,10 @@ export default function Experience() {
                   </span>
 
                   {/* Role + Org */}
-                  <h3 className="text-h3 font-light text-white">{exp.role}</h3>
+                  {exp.current
+                    ? <CurrentRoleTitle role={exp.role} />
+                    : <h3 className="text-h3 font-light text-white">{exp.role}</h3>
+                  }
                   <p className="text-label text-gray-500 mt-1 uppercase tracking-[0.1em]">
                     {exp.org}
                   </p>

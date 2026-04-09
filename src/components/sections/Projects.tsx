@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { RoughNotation } from 'react-rough-notation'
 import AnimateIn from '@/components/ui/AnimateIn'
@@ -8,6 +8,11 @@ import ImagePlaceholder from '@/components/ui/ImagePlaceholder'
 export default function Projects() {
   const titleRef = useRef(null)
   const titleInView = useInView(titleRef, { once: true, margin: '-80px' })
+  const [show, setShow] = useState(false)
+
+  useEffect(() => {
+    if (titleInView) setShow(true)
+  }, [titleInView])
 
   return (
     <section id="projects" className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
@@ -32,14 +37,14 @@ export default function Projects() {
           {/* Left: info */}
           <div className="flex flex-col gap-8">
             <AnimateIn>
-              <h3 ref={titleRef} className="text-h3 font-light text-white inline-block">
+              <h3 ref={titleRef} className="text-h3 font-light text-white">
                 <RoughNotation
-                  type="box"
-                  show={titleInView}
-                  color="rgba(255,255,255,0.3)"
+                  type="underline"
+                  show={show}
+                  color="#c9a96e"
                   strokeWidth={1.5}
-                  padding={3}
-                  animationDuration={800}
+                  padding={6}
+                  animationDuration={1500}
                 >
                   YouSafe
                 </RoughNotation>
