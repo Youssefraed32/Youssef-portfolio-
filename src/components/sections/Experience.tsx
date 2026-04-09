@@ -6,6 +6,7 @@ import FadeImage from '@/components/ui/FadeImage'
 import youSafeScreenshots from '@/assets/images/yousafe-websitescreenshots.jpg'
 import mediaEvents from '@/assets/images/media-events.jpg'
 import thimunConference from '@/assets/images/thimun-conference.jpg'
+import thimunConference2 from '@/assets/images/thimun-conference-2.jpg'
 
 const imageVariants = {
   rest:  { scale: 1 },
@@ -59,8 +60,11 @@ const experiences = [
       'Debated global issues at international level',
       'Strengthened public speaking and diplomacy skills',
     ],
-    image:  { src: thimunConference, alt: 'THIMUN conference' },
-    images: null,
+    image:  null,
+    images: [
+      { src: thimunConference,  alt: 'THIMUN conference' },
+      { src: thimunConference2, alt: 'THIMUN conference' },
+    ],
   },
 ]
 
@@ -139,7 +143,7 @@ export default function Experience() {
                           whileHover="hover"
                           className="overflow-hidden"
                         >
-                          <img src={src} alt={alt} loading="lazy" className="w-full h-52 object-cover object-center" />
+                          <img src={src} alt={alt} loading="lazy" className="w-full h-48 object-cover object-center" />
                         </motion.div>
                       ))}
                     </div>
