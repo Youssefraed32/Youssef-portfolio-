@@ -1,0 +1,41 @@
+import { useRef } from 'react'
+import { useInView } from 'framer-motion'
+import { RoughNotation } from 'react-rough-notation'
+import AnimateIn from '@/components/ui/AnimateIn'
+
+export default function Statement() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+
+  return (
+    <section className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
+      <div className="max-w-[1100px] mx-auto px-6 md:px-12">
+        <AnimateIn>
+          <blockquote
+            ref={ref}
+            className="text-h2 font-light text-white leading-[1.1] tracking-tight max-w-[820px]"
+          >
+            "I believe in the power of combining business thinking with digital tools
+            to create{' '}
+            <RoughNotation
+              type="highlight"
+              show={inView}
+              color="rgba(255,255,255,0.08)"
+              padding={3}
+              animationDuration={800}
+            >
+              real-world impact
+            </RoughNotation>
+            {' '}— for people, for communities, for the future."
+          </blockquote>
+        </AnimateIn>
+
+        <AnimateIn delay={0.15}>
+          <p className="text-label text-gray-700 uppercase tracking-[0.2em] mt-10">
+            — Youssef Raed
+          </p>
+        </AnimateIn>
+      </div>
+    </section>
+  )
+}
