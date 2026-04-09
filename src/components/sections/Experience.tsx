@@ -1,9 +1,16 @@
+'use client'
+import { motion } from 'framer-motion'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import FadeImage from '@/components/ui/FadeImage'
 import youSafeScreenshots from '@/assets/images/yousafe-websitescreenshots.jpg'
 import mediaEvents from '@/assets/images/media-events.jpg'
 import thimunConference from '@/assets/images/thimun-conference.jpg'
+
+const imageVariants = {
+  rest:  { scale: 1 },
+  hover: { scale: 1.05, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+}
 
 const experiences = [
   {
@@ -15,7 +22,8 @@ const experiences = [
       'Focused on accessibility and real user needs',
       'Designed for long-term scalability',
     ],
-    image: { src: youSafeScreenshots, alt: 'YouSafe website screenshots', ratio: '16/9' },
+    // Website screenshot — object-contain so UI is fully visible
+    image: { src: youSafeScreenshots, alt: 'YouSafe website screenshots', ratio: '16/9', fit: 'object-contain' },
   },
   {
     year: 'Ongoing',
@@ -27,7 +35,8 @@ const experiences = [
       'Learned content creation and audience engagement',
       'Gained insights into digital media strategy',
     ],
-    image: { src: mediaEvents, alt: 'Media & events', ratio: '16/9' },
+    // Event photo — cover + center, cropping sides is fine
+    image: { src: mediaEvents, alt: 'Media & events', ratio: '16/9', fit: 'object-cover object-center' },
   },
   {
     year: 'Ongoing',
@@ -49,7 +58,8 @@ const experiences = [
       'Debated global issues at international level',
       'Strengthened public speaking and diplomacy skills',
     ],
-    image: { src: thimunConference, alt: 'THIMUN conference', ratio: '16/9' },
+    // Conference photo — cover + top so people/stage show
+    image: { src: thimunConference, alt: 'THIMUN conference', ratio: '16/9', fit: 'object-cover object-top' },
   },
 ]
 
@@ -103,12 +113,19 @@ export default function Experience() {
                         className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
                         style={{ aspectRatio: exp.image.ratio }}
                       >
-                        <FadeImage
-                          src={exp.image.src}
-                          alt={exp.image.alt}
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
+                        <motion.div
+                          variants={imageVariants}
+                          initial="rest"
+                          whileHover="hover"
+                          className="w-full h-full"
+                        >
+                          <FadeImage
+                            src={exp.image.src}
+                            alt={exp.image.alt}
+                            loading="lazy"
+                            className={`w-full h-full ${exp.image.fit}`}
+                          />
+                        </motion.div>
                       </div>
                     </div>
                   )}

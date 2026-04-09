@@ -7,10 +7,16 @@ import youSafeHomepage from '@/assets/images/yousafe-homepage.jpg'
 import youSafeMapView from '@/assets/images/yousafe-mapview.jpg'
 import youSafeLocationDetail from '@/assets/images/yousafe-locationdetail.jpg'
 
+const imageVariants = {
+  rest:  { scale: 1 },
+  hover: { scale: 1.05, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+}
+
+// All UI screenshots — object-contain so nothing is cropped
 const projectImages = [
-  { src: youSafeHomepage,      alt: 'YouSafe — Homepage',        delay: 0    },
-  { src: youSafeMapView,       alt: 'YouSafe — Map view',        delay: 0.1  },
-  { src: youSafeLocationDetail, alt: 'YouSafe — Location detail', delay: 0.2  },
+  { src: youSafeHomepage,       alt: 'YouSafe — Homepage',        delay: 0   },
+  { src: youSafeMapView,        alt: 'YouSafe — Map view',        delay: 0.1 },
+  { src: youSafeLocationDetail, alt: 'YouSafe — Location detail', delay: 0.2 },
 ]
 
 export default function Projects() {
@@ -75,26 +81,28 @@ export default function Projects() {
             </AnimateIn>
           </div>
 
-          {/* Right: stacked images */}
+          {/* Right: stacked screenshots — contain so full UI shows */}
           <div className="flex flex-col gap-4">
             {projectImages.map(({ src, alt, delay }) => (
               <AnimateIn key={alt} delay={delay} direction="right">
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                <div
+                  className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
+                  style={{ aspectRatio: '16/10' }}
                 >
-                  <div
-                    className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
-                    style={{ aspectRatio: '16/10' }}
+                  <motion.div
+                    variants={imageVariants}
+                    initial="rest"
+                    whileHover="hover"
+                    className="w-full h-full"
                   >
                     <FadeImage
                       src={src}
                       alt={alt}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
-                  </div>
-                </motion.div>
+                  </motion.div>
+                </div>
               </AnimateIn>
             ))}
           </div>

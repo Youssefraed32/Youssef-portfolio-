@@ -1,7 +1,14 @@
+'use client'
+import { motion } from 'framer-motion'
 import AnimateIn from '@/components/ui/AnimateIn'
 import SectionLabel from '@/components/ui/SectionLabel'
 import FadeImage from '@/components/ui/FadeImage'
 import personalPhoto from '@/assets/images/personal-photo.jpg'
+
+const imageVariants = {
+  rest:  { scale: 1 },
+  hover: { scale: 1.05, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+}
 
 export default function About() {
   return (
@@ -40,18 +47,25 @@ export default function About() {
             </AnimateIn>
           </div>
 
-          {/* Image */}
+          {/* Image — portrait, face at top */}
           <AnimateIn delay={0.2} direction="right">
             <div
               className="relative w-full bg-[#141414] border border-white/[0.06] overflow-hidden"
               style={{ aspectRatio: '3/4' }}
             >
-              <FadeImage
-                src={personalPhoto}
-                alt="Youssef Raed"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+              <motion.div
+                variants={imageVariants}
+                initial="rest"
+                whileHover="hover"
+                className="w-full h-full"
+              >
+                <FadeImage
+                  src={personalPhoto}
+                  alt="Youssef Raed"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </motion.div>
             </div>
           </AnimateIn>
 
