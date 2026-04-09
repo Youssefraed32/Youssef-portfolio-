@@ -1,14 +1,14 @@
-'use client'
-import { motion } from 'framer-motion'
+"use client";
+import { motion } from "framer-motion";
 
-const words = ["Youssef", "Raed"]
+const words = ["Youssef", "Raed"];
 
 const nameContainerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.3 }
-  }
-}
+    transition: { staggerChildren: 0.12, delayChildren: 0.3 },
+  },
+};
 
 const wordVariants = {
   hidden: { opacity: 0, y: 60, rotateX: -40 },
@@ -16,46 +16,51 @@ const wordVariants = {
     opacity: 1,
     y: 0,
     rotateX: 0,
-    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] }
-  }
-}
+    transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
-const tagline = "From ideas to impact — building projects that create real-world value."
-const chars = tagline.split("")
+const tagline =
+  "From ideas to impact — building projects that create real-world value.";
+const chars = tagline.split("");
 
 const taglineContainerVariants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.03, delayChildren: 0.8 }
-  }
-}
+    transition: { staggerChildren: 0.03, delayChildren: 0.8 },
+  },
+};
 
 const charVariants = {
   hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
-  }
-}
+    transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] },
+  },
+};
 
 export default function Hero() {
   return (
-    <section className="relative h-[100dvh] flex flex-col justify-center items-start
-                        max-w-[1100px] mx-auto px-6 md:px-12">
+    <section
+      className="relative h-[100dvh] flex flex-col justify-center items-start
+                        max-w-[1100px] mx-auto px-6 md:px-12"
+    >
       <div className="flex flex-col gap-5">
-
         {/* Name — word by word, rising from floor */}
         <motion.h1
           variants={nameContainerVariants}
           initial="hidden"
           animate="visible"
           className="text-hero font-light uppercase tracking-tighter text-white leading-none"
-          style={{ perspective: '1000px' }}
+          style={{ perspective: "1000px" }}
         >
           {words.map((word, i) => (
-            <span key={i} style={{ overflow: 'hidden', display: 'block' }}>
-              <motion.span variants={wordVariants} style={{ display: 'inline-block' }}>
+            <span key={i} style={{ overflow: "hidden", display: "block" }}>
+              <motion.span
+                variants={wordVariants}
+                style={{ display: "inline-block" }}
+              >
                 {word}
               </motion.span>
             </span>
@@ -65,7 +70,7 @@ export default function Hero() {
         {/* Line — draws left to right */}
         <motion.div
           initial={{ width: 0 }}
-          animate={{ width: '3rem' }}
+          animate={{ width: "3rem" }}
           transition={{ delay: 1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="h-px bg-white/30"
         />
@@ -77,7 +82,8 @@ export default function Hero() {
           transition={{ delay: 0.6, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-h3 font-light text-gray-300 leading-snug"
         >
-          Business Management Student<br />
+          International Management Student
+          <br />
           Digital Marketing &amp; Leadership
         </motion.p>
 
@@ -93,13 +99,12 @@ export default function Hero() {
             <motion.span
               key={i}
               variants={charVariants}
-              style={{ display: 'inline-block', whiteSpace: 'pre' }}
+              style={{ display: "inline-block", whiteSpace: "pre" }}
             >
               {char}
             </motion.span>
           ))}
         </motion.p>
-
       </div>
 
       {/* Year — bottom right */}
@@ -121,11 +126,13 @@ export default function Hero() {
       >
         <motion.div
           animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
           className="w-px h-8 bg-white/20"
         />
-        <span className="text-label text-gray-700 uppercase tracking-widest">Scroll</span>
+        <span className="text-label text-gray-700 uppercase tracking-widest">
+          Scroll
+        </span>
       </motion.div>
     </section>
-  )
+  );
 }
