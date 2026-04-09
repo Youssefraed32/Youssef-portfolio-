@@ -5,6 +5,7 @@ import SectionLabel from '@/components/ui/SectionLabel'
 import FadeImage from '@/components/ui/FadeImage'
 import youSafeScreenshots from '@/assets/images/yousafe-websitescreenshots.jpg'
 import mediaEvents from '@/assets/images/media-events.jpg'
+import mediaEvents2 from '@/assets/images/media-events-2.jpg'
 import thimunConference from '@/assets/images/thimun-conference.jpg'
 
 const imageVariants = {
@@ -22,7 +23,8 @@ const experiences = [
       'Focused on accessibility and real user needs',
       'Designed for long-term scalability',
     ],
-    image: { src: youSafeScreenshots, alt: 'YouSafe website screenshots' },
+    image:  { src: youSafeScreenshots, alt: 'YouSafe website screenshots' },
+    images: null,
   },
   {
     year: 'Ongoing',
@@ -34,7 +36,11 @@ const experiences = [
       'Learned content creation and audience engagement',
       'Gained insights into digital media strategy',
     ],
-    image: { src: mediaEvents, alt: 'Media & events' },
+    image:  null,
+    images: [
+      { src: mediaEvents,  alt: 'Media and events' },
+      { src: mediaEvents2, alt: 'Media and events' },
+    ],
   },
   {
     year: 'Ongoing',
@@ -45,7 +51,8 @@ const experiences = [
       'Developed communication and negotiation skills',
       'Built international professional relationships',
     ],
-    image: null,
+    image:  null,
+    images: null,
   },
   {
     year: '2023–24',
@@ -56,7 +63,8 @@ const experiences = [
       'Debated global issues at international level',
       'Strengthened public speaking and diplomacy skills',
     ],
-    image: { src: thimunConference, alt: 'THIMUN conference' },
+    image:  { src: thimunConference, alt: 'THIMUN conference' },
+    images: null,
   },
 ]
 
@@ -103,7 +111,7 @@ export default function Experience() {
                     ))}
                   </ul>
 
-                  {/* Image */}
+                  {/* Single image */}
                   {exp.image && (
                     <div className="mt-8 max-w-lg">
                       <div className="w-full overflow-hidden">
@@ -121,6 +129,23 @@ export default function Experience() {
                           />
                         </motion.div>
                       </div>
+                    </div>
+                  )}
+
+                  {/* Two images side by side */}
+                  {exp.images && (
+                    <div className="grid grid-cols-2 gap-3 mt-6">
+                      {exp.images.map(({ src, alt }, j) => (
+                        <motion.div
+                          key={j}
+                          variants={imageVariants}
+                          initial="rest"
+                          whileHover="hover"
+                          className="overflow-hidden"
+                        >
+                          <img src={src} alt={alt} loading="lazy" className="w-full h-auto block" />
+                        </motion.div>
+                      ))}
                     </div>
                   )}
                 </article>
