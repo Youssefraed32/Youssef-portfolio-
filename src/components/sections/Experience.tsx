@@ -143,7 +143,7 @@ export default function Experience() {
                           whileHover="hover"
                           className="overflow-hidden"
                         >
-                          <img src={src} alt={alt} loading="lazy" className="w-full h-auto block" />
+                          <img src={src} alt={alt} loading="lazy" className="w-full h-52 object-cover object-center" />
                         </motion.div>
                       ))}
                     </div>
