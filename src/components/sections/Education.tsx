@@ -16,7 +16,13 @@ const education = [
     location: "Dublin, Ireland",
     degree: "Exchange Semester",
     period: "2026",
-    courses: ["Digital Marketing", "Business Organization & Leadership"],
+    courses: [
+      " International Management Practice & Leadership ",
+      "Digital Marketing",
+      "Business Context & Organization",
+      "Digital Content Creation",
+      "Marketing Essentials",
+    ],
   },
 ];
 
