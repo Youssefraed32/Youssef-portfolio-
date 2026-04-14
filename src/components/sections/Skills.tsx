@@ -26,6 +26,12 @@ export default function Skills() {
           <SectionLabel>Skills</SectionLabel>
         </AnimateIn>
 
+        <AnimateIn delay={0.1}>
+          <p className="text-[15px] md:text-[16px] font-light text-white/50 leading-relaxed mb-12 max-w-xl">
+            Skills shaped through real experiences, different environments, and the people I worked with along the way.
+          </p>
+        </AnimateIn>
+
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 mt-12">
           {skills.map((skill, i) => (
             <motion.div
