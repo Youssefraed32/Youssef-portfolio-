@@ -30,7 +30,9 @@ export default function Certifications() {
           <div className="absolute left-0 top-0 bottom-0 w-px bg-white/[0.07]" />
 
           {/* First certification block */}
-          <div className="grid grid-cols-1 md:grid-cols-[55fr_45fr] gap-16 items-start">
+          <div className="relative">
+            <div className="absolute -left-[2.6rem] md:-left-[4.3rem] top-1.5 w-1.5 h-1.5 rounded-full bg-white/30" />
+            <div className="grid grid-cols-1 md:grid-cols-[55fr_45fr] gap-16 items-start">
             {/* Left: info */}
             <div className="flex flex-col gap-8">
               <AnimateIn>
@@ -96,9 +98,11 @@ export default function Certifications() {
               </AnimateIn>
             </div>
           </div>
+          </div>
 
           {/* Second certification block */}
-          <div className="mt-20">
+          <div className="relative mt-20">
+            <div className="absolute -left-[2.6rem] md:-left-[4.3rem] top-1.5 w-1.5 h-1.5 rounded-full bg-white/30" />
             <div className="grid grid-cols-1 md:grid-cols-[55fr_45fr] gap-16 items-start">
               {/* Left: info */}
               <div className="flex flex-col gap-8">
