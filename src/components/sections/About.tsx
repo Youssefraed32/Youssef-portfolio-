@@ -20,14 +20,17 @@ export default function About() {
       className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]"
     >
       <div className="max-w-[1100px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-[52fr_48fr] gap-16 md:gap-24 items-start">
 
-          {/* Left: Text */}
+        {/* Label above the grid */}
+        <AnimateIn>
+          <SectionLabel>About</SectionLabel>
+        </AnimateIn>
+
+        {/* Grid starts below the label */}
+        <div className="grid grid-cols-1 md:grid-cols-[52fr_48fr] gap-16 md:gap-24 items-start mt-8">
+
+          {/* Left: paragraphs only */}
           <div>
-            <AnimateIn>
-              <SectionLabel>About</SectionLabel>
-            </AnimateIn>
-
             <AnimateIn delay={0.1}>
               <p className="text-body font-light text-white/75 leading-relaxed">
                 I am a 21 year old International Business Management student,
