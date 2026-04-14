@@ -69,7 +69,7 @@ const experiences = [
   },
   {
     year: "Continuously Evolving",
-    role: "Independent",
+    role: "Global Collaborator",
     org: "International Collaborations & Negotiation",
     points: [
       "Managed English-speaking partnerships across different environments, learning how to build trust with people I had never met before",
