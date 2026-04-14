@@ -44,9 +44,9 @@ export default function Hero() {
   return (
     <section
       className="relative h-[100dvh] flex flex-col justify-center items-start
-                        max-w-[1100px] mx-auto px-6 md:px-12"
+                        max-w-[1100px] mx-auto px-6 md:px-12 pt-28"
     >
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5 mb-20">
         {/* Name — word by word, rising from floor */}
         <motion.h1
           variants={nameContainerVariants}
@@ -80,7 +80,7 @@ export default function Hero() {
           variants={taglineContainerVariants}
           initial="hidden"
           animate="visible"
-          className="text-h2 font-light text-white leading-tight max-w-[700px]"
+          className="text-h2 font-light text-white leading-tight max-w-3xl break-words hyphens-none"
           aria-label={tagline}
         >
           {chars.map((char, i) => (
