@@ -21,7 +21,7 @@ const wordVariants = {
 };
 
 const tagline =
-  "From ideas to impact — building projects that create real-world value.";
+  "I am not just building projects. I am building connections, experiences, and moments that leave an impact.";
 const chars = tagline.split("");
 
 const taglineContainerVariants = {
@@ -75,24 +75,12 @@ export default function Hero() {
           className="h-px bg-white/30"
         />
 
-        {/* Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="text-h3 font-light text-gray-300 leading-snug"
-        >
-          International Business Management Student
-          <br />
-          Digital Marketing &amp; Leadership
-        </motion.p>
-
         {/* Tagline — character by character */}
         <motion.p
           variants={taglineContainerVariants}
           initial="hidden"
           animate="visible"
-          className="text-body font-light text-gray-500 max-w-[440px] leading-relaxed"
+          className="text-h2 font-light text-white leading-tight max-w-[700px]"
           aria-label={tagline}
         >
           {chars.map((char, i) => (
@@ -104,6 +92,17 @@ export default function Hero() {
               {char}
             </motion.span>
           ))}
+        </motion.p>
+
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="text-h3 font-light text-gray-300 leading-snug"
+        >
+          International Business Management Student<br />
+          Digital Strategy and Leadership
         </motion.p>
       </div>
 
