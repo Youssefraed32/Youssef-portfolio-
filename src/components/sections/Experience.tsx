@@ -68,7 +68,7 @@ const experiences = [
     ],
   },
   {
-    year: "Ongoing",
+    year: "Continuously Evolving",
     role: "Independent",
     org: "International Collaborations & Negotiation",
     points: [
