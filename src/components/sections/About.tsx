@@ -21,7 +21,8 @@ export default function About() {
     >
       <div className="max-w-[1100px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-[52fr_48fr] gap-16 md:gap-24 items-start">
-          {/* Text */}
+
+          {/* Left: Text */}
           <div>
             <AnimateIn>
               <SectionLabel>About</SectionLabel>
@@ -29,31 +30,58 @@ export default function About() {
 
             <AnimateIn delay={0.1}>
               <p className="text-body font-light text-white/75 leading-relaxed">
-                I am a 21-year-old International Business Management student
+                I am a 21 year old International Business Management student,
                 currently studying at the International School of Management in
-                Stuttgart, with an academic exchange semester at Dublin Business
-                School.
+                Stuttgart, with an exchange semester at Dublin Business School.
               </p>
             </AnimateIn>
 
             <AnimateIn delay={0.2}>
               <p className="text-body font-light text-white/75 leading-relaxed mt-6">
-                Having lived across Belgium, Qatar, Ireland, and Germany, I have
-                developed a strong international mindset and the ability to
-                adapt to different environments, cultures, and challenges.
+                My journey across Belgium, Qatar, Ireland, and Germany shaped
+                the way I see the world. It taught me how to adapt, understand
+                different perspectives, and build genuine connections with
+                people from different backgrounds.
               </p>
             </AnimateIn>
 
             <AnimateIn delay={0.3}>
               <p className="text-body font-light text-white/75 leading-relaxed mt-6">
-                I speak French, English, Arabic, and have a basic level in
-                German. My journey is driven by curiosity, ambition, and the
-                desire to create meaningful impact.
+                I speak French, English, and Arabic, and I am continuing to
+                improve my German. For me, communication goes beyond language.
+                It is about clarity, trust, and the ability to connect with
+                people in any environment.
+              </p>
+            </AnimateIn>
+
+            <AnimateIn delay={0.4}>
+              <p className="text-body font-light text-white/75 leading-relaxed mt-6">
+                What drives me goes beyond academics. I am drawn to situations
+                where I can create something meaningful and take responsibility.
+                Whether through projects, communication, or real interactions, I
+                focus on building experiences that bring people together and
+                leave a lasting impression.
+              </p>
+            </AnimateIn>
+
+            <AnimateIn delay={0.5}>
+              <p className="text-body font-light text-white/75 leading-relaxed mt-6">
+                Over time, I understood something that stayed with me. People
+                may not always remember what you did, but they will remember how
+                you made them feel, how you worked with them, and how you
+                carried yourself.
+              </p>
+            </AnimateIn>
+
+            <AnimateIn delay={0.6}>
+              <p className="text-body font-light text-white/75 leading-relaxed mt-6">
+                That is the standard I hold myself to in every environment I
+                step into.
               </p>
             </AnimateIn>
           </div>
 
-          {/* Image — portrait, face at top */}
+          {/* Right: Image */}
           <AnimateIn delay={0.2} direction="right">
             <div className="w-full overflow-hidden">
               <motion.div
@@ -71,6 +99,7 @@ export default function About() {
               </motion.div>
             </div>
           </AnimateIn>
+
         </div>
       </div>
     </section>
