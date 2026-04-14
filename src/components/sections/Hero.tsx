@@ -72,7 +72,7 @@ export default function Hero() {
   return (
     <section className="relative h-[100dvh] flex flex-col justify-between px-6 md:px-12 max-w-[1100px] mx-auto w-full">
       {/* Main content — vertically centered */}
-      <div className="flex flex-col gap-4 justify-center flex-1 pt-20 pb-16">
+      <div className="flex flex-col gap-3 md:gap-4 justify-center flex-1 pt-16 md:pt-20 pb-8 md:pb-16">
         {/* Name */}
         <motion.h1
           variants={nameContainerVariants}
@@ -160,7 +160,7 @@ export default function Hero() {
       </div>
 
       {/* Bottom row — scroll left, year right */}
-      <div className="flex items-center justify-between pb-8">
+      <div className="flex items-center justify-between pb-4 md:pb-8">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
