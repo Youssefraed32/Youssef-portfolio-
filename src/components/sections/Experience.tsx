@@ -27,7 +27,7 @@ const experiences = [
     org: "YouSafe — Dublin",
     points: [
       "Developed it based on real needs, with feedback from people who tested it",
-      "Mapped more than 165 accessible locations, focusing on everyday usability",
+      "Mapped more than 163 accessible locations, focusing on everyday usability",
       "Built with a long-term vision to expand across cities in Ireland",
       "This project is personal to me. Growing up with my mother shaped the way I see these challenges and drove me to create something that can genuinely make daily life easier for others",
     ],

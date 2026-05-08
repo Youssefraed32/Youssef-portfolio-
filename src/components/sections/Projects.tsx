@@ -83,14 +83,14 @@ export default function Projects() {
 
             <AnimateIn delay={0.3}>
               <a
-                href="https://you-safe.vercel.app"
+                href="https://yousafe.ie"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-body font-light text-white
                            border-b border-white/30 pb-px hover:border-white
                            transition-colors duration-300 w-fit"
               >
-                you-safe.vercel.app
+                yousafe.ie
                 <span className="text-gray-500">→</span>
               </a>
             </AnimateIn>
