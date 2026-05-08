@@ -68,7 +68,7 @@ export default function Projects() {
             </AnimateIn>
             <AnimateIn delay={0.2}>
               <p className="text-body font-light text-white/70 leading-relaxed">
-                Today, the platform includes over 165 accessible locations
+                Today, the platform includes over 163 accessible locations
                 across Dublin. I’ve also tested it with students to understand
                 real usage and improve the experience based on how people
                 actually interact with it.
