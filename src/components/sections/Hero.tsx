@@ -1,14 +1,15 @@
-"use client";
-import { motion } from "framer-motion";
-
-const words = ["Youssef", "Raed"];
+'use client'
+import { useState, useEffect } from 'react'
+import { motion } from 'framer-motion'
+import { supabase } from '@/lib/supabase'
+import type { HeroRow } from '@/types'
 
 const nameContainerVariants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.12, delayChildren: 0.3 },
   },
-};
+}
 
 const wordVariants = {
   hidden: { opacity: 0, y: 60, rotateX: -40 },
@@ -18,18 +19,14 @@ const wordVariants = {
     rotateX: 0,
     transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] },
   },
-};
-
-const tagline =
-  "I am not just building projects. I am building connections, experiences, and moments that leave an impact.";
-const chars = tagline.split("");
+}
 
 const taglineContainerVariants = {
   hidden: {},
   visible: {
     transition: { staggerChildren: 0.03, delayChildren: 0.8 },
   },
-};
+}
 
 const charVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -38,9 +35,29 @@ const charVariants = {
     y: 0,
     transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] },
   },
-};
+}
 
 export default function Hero() {
+  const [data, setData] = useState<HeroRow | null>(null)
+
+  useEffect(() => {
+    supabase
+      .from('hero')
+      .select('*')
+      .eq('id', 1)
+      .single()
+      .then(({ data: row, error }) => {
+        if (error) { console.error(error); return }
+        setData(row)
+      })
+  }, [])
+
+  if (!data) return null
+
+  const words = data.name.split(' ')
+  const chars = data.tagline.split('')
+  const subtitleLines = data.subtitle.split(' / ')
+
   return (
     <section
       className="relative h-[100dvh] flex flex-col justify-center items-start
@@ -53,13 +70,13 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           className="text-hero font-light uppercase tracking-tighter text-white leading-none"
-          style={{ perspective: "1000px" }}
+          style={{ perspective: '1000px' }}
         >
           {words.map((word, i) => (
-            <span key={i} style={{ overflow: "hidden", display: "block" }}>
+            <span key={i} style={{ overflow: 'hidden', display: 'block' }}>
               <motion.span
                 variants={wordVariants}
-                style={{ display: "inline-block" }}
+                style={{ display: 'inline-block' }}
               >
                 {word}
               </motion.span>
@@ -70,7 +87,7 @@ export default function Hero() {
         {/* Line — draws left to right */}
         <motion.div
           initial={{ width: 0 }}
-          animate={{ width: "3rem" }}
+          animate={{ width: '3rem' }}
           transition={{ delay: 1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="h-px bg-white/30"
         />
@@ -82,9 +99,12 @@ export default function Hero() {
           transition={{ delay: 0.6, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-h3 font-light text-gray-300 leading-snug"
         >
-          International Business Management Student
-          <br />
-          Digital Strategy &amp; Leadership
+          {subtitleLines.map((line, i) => (
+            <span key={i}>
+              {line}
+              {i < subtitleLines.length - 1 && <br />}
+            </span>
+          ))}
         </motion.p>
 
         {/* Tagline — character by character */}
@@ -93,13 +113,13 @@ export default function Hero() {
           initial="hidden"
           animate="visible"
           className="text-body font-light text-gray-500 max-w-[450px] leading-relaxed"
-          aria-label={tagline}
+          aria-label={data.tagline}
         >
           {chars.map((char, i) => (
             <motion.span
               key={i}
               variants={charVariants}
-              style={{ display: "inline-block", whiteSpace: "pre" }}
+              style={{ display: 'inline-block', whiteSpace: 'pre' }}
             >
               {char}
             </motion.span>
@@ -126,7 +146,7 @@ export default function Hero() {
       >
         <motion.div
           animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
           className="w-px h-8 bg-white/20"
         />
         <span className="text-label text-gray-700 uppercase tracking-widest">
@@ -134,5 +154,5 @@ export default function Hero() {
         </span>
       </motion.div>
     </section>
-  );
+  )
 }

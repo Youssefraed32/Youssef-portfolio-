@@ -1,8 +1,27 @@
 'use client'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import AnimateIn from '@/components/ui/AnimateIn'
+import { supabase } from '@/lib/supabase'
+import type { ContactRow } from '@/types'
 
 export default function Contact() {
+  const [data, setData] = useState<ContactRow | null>(null)
+
+  useEffect(() => {
+    supabase
+      .from('contact')
+      .select('*')
+      .eq('id', 1)
+      .single()
+      .then(({ data: row, error }) => {
+        if (error) { console.error(error); return }
+        setData(row)
+      })
+  }, [])
+
+  if (!data) return null
+
   return (
     <section id="contact" className="py-[clamp(80px,12vw,160px)] border-t border-white/[0.06]">
       <div className="max-w-[1100px] mx-auto px-6 md:px-12">
@@ -27,7 +46,7 @@ export default function Contact() {
 
           <AnimateIn delay={0.2}>
             <motion.a
-              href="mailto:youssefraed32@gmail.com"
+              href={`mailto:${data.email}`}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.2 }}
@@ -47,17 +66,29 @@ export default function Contact() {
             <p className="text-label text-gray-700 uppercase tracking-[0.2em]">YR</p>
             <div className="flex flex-col md:flex-row gap-4 md:gap-8">
               <a
-                href="mailto:youssefraed32@gmail.com"
+                href={`mailto:${data.email}`}
                 className="text-label text-gray-500 hover:text-white transition-colors"
               >
-                youssefraed32@gmail.com
+                {data.email}
               </a>
-              <a
-                href="tel:+97433311960"
-                className="text-label text-gray-500 hover:text-white transition-colors"
-              >
-                +974 3331 1960
-              </a>
+              {data.phone && (
+                <a
+                  href={`tel:${data.phone}`}
+                  className="text-label text-gray-500 hover:text-white transition-colors"
+                >
+                  {data.phone}
+                </a>
+              )}
+              {data.linkedin && (
+                <a
+                  href={data.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-label text-gray-500 hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+              )}
             </div>
             <p className="text-label text-gray-700">© 2026 Youssef Raed</p>
           </div>

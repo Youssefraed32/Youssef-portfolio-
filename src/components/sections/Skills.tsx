@@ -1,22 +1,23 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import SectionLabel from "@/components/ui/SectionLabel";
-import AnimateIn from "@/components/ui/AnimateIn";
-
-const skills = [
-  "Speaking with confidence and presence",
-  "Leading and contributing within a team",
-  "Solving problems and thinking under pressure",
-  "Understanding digital strategy and how it creates impact",
-  "Creating content that connects with people",
-  "Communicating clearly and handling real conversations",
-  "Adapting to different cultures and environments",
-  "Building genuine relationships and strong networks",
-];
+'use client'
+import { useState, useEffect } from 'react'
+import SectionLabel from '@/components/ui/SectionLabel'
+import AnimateIn from '@/components/ui/AnimateIn'
+import { supabase } from '@/lib/supabase'
+import type { SkillRow } from '@/types'
 
 export default function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [skills, setSkills] = useState<SkillRow[]>([])
+
+  useEffect(() => {
+    supabase
+      .from('skills')
+      .select('*')
+      .order('display_order', { ascending: true })
+      .then(({ data, error }) => {
+        if (error) { console.error('[Skills] fetch error:', error); return }
+        setSkills(data ?? [])
+      })
+  }, [])
 
   return (
     <section
@@ -35,29 +36,21 @@ export default function Skills() {
           </p>
         </AnimateIn>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 mt-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 mt-12">
           {skills.map((skill, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{
-                delay: i * 0.07,
-                duration: 0.6,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="flex items-center gap-5 py-5 border-b border-white/[0.06]"
-            >
-              <span className="text-label text-gray-700 w-6 shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="text-body font-light text-white/80">
-                {skill}
-              </span>
-            </motion.div>
+            <AnimateIn key={skill.id} delay={i * 0.07} direction="left">
+              <div className="flex items-center gap-5 py-5 border-b border-white/[0.06]">
+                <span className="text-label text-gray-700 w-6 shrink-0">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="text-body font-light text-white/80">
+                  {skill.name}
+                </span>
+              </div>
+            </AnimateIn>
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 
 const links = [
-  { label: 'About',    href: '#about'    },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Work',     href: '#work'     },
-  { label: 'Contact',  href: '#contact'  },
+  { label: 'About',    href: '/#about'    },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Work',     href: '/#work'     },
+  { label: 'Contact',  href: '/#contact'  },
 ]
 
 export default function Navbar() {
@@ -49,6 +50,15 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link
+                to="/blog"
+                className="text-label uppercase tracking-[0.12em] text-gray-500
+                           hover:text-white transition-colors duration-300 font-light"
+              >
+                Blog
+              </Link>
+            </li>
           </ul>
 
           {/* Mobile hamburger */}
@@ -96,6 +106,19 @@ export default function Navbar() {
                 {l.label}
               </motion.a>
             ))}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: links.length * 0.08, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Link
+                to="/blog"
+                onClick={() => setMenuOpen(false)}
+                className="text-h2 font-light tracking-tight text-white hover:text-gray-300 transition-colors"
+              >
+                Blog
+              </Link>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
